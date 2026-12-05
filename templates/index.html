@@ -1,38 +1,41 @@
 {% extends "base.html" %}
 
 {% block content %}
-<!-- HERO SECTION -->
-<section class="hero-new">
-    <div class="hero-overlay"></div>
-    <div class="container hero-content-new">
-        <span class="hero-company-name animate-on-scroll">ARBYGGA ENTREPRENAD AB</span>
-        <h1 class="animate-on-scroll delay-1">En trygg <span class="text-red-gradient">byggpartner</span><br>inom Stockholm</h1>
-        <p class="hero-desc animate-on-scroll delay-2">Välkommen till Arbygga Entreprenad. Vi erbjuder allt inom bygg från golv till tak, nyproduktion till mindre renoveringar och bemanning. Vi samordnar hela projektet så att du har en ansvarig partner genom hela processen.</p>
-        
-        <div class="hero-buttons animate-on-scroll delay-3">
-            <a href="#kontakt" class="btn-hero-primary">Få gratis offert</a>
-            <a href="tel:+46736200657" class="btn-hero-outline"><i class="fas fa-phone-alt"></i> +46 73 620 06 57</a>
+<!-- HERO SECTION (Inlindad i en wrapper för Bento-effekten) -->
+<div class="hero-wrapper">
+    <section class="hero-new">
+        <!-- Tog bort .hero-overlay och .container härifrån, CSS:en sköter det nu -->
+        <div class="hero-content-new">
+            <span class="hero-company-name animate-on-scroll">ARBYGGA ENTREPRENAD AB</span>
+            <h1 class="animate-on-scroll delay-1">En trygg <span class="text-red-gradient">byggpartner</span><br>inom Stockholm</h1>
+            <p class="hero-desc animate-on-scroll delay-2">Välkommen till Arbygga Entreprenad. Vi erbjuder allt inom bygg från golv till tak, nyproduktion till mindre renoveringar och bemanning. Vi samordnar hela projektet så att du har en ansvarig partner genom hela processen.</p>
+            
+            <div class="hero-buttons animate-on-scroll delay-3">
+                <a href="#kontakt" class="btn-hero-primary">Få gratis offert</a>
+                <a href="tel:+46736200657" class="btn-hero-outline"><i class="fas fa-phone-alt"></i> +46 73 620 06 57</a>
+            </div>
         </div>
-    </div>
-</section>
+    </section>
+</div>
 
-<!-- OM OSS SECTION -->
-<section class="about-section">
-    <div class="container split-layout">
+<!-- OM OSS SECTION (Inlindad i en box) -->
+<div class="boxed-section">
+    <section class="section-card split-layout">
         <div class="text-content animate-on-scroll">
             <h2>Vi är Arbygga Entreprenad</h2>
             <p><strong>Vi är ett byggföretag som grundades med en vision om att leverera kvalitet och trygghet.</strong> Vår personal har många års erfarenhet av byggbranschen. Våra kunder är främst företag, bostadsföreningar och samfälligheter.</p>
             <p>Vi erbjuder allt inom bygg från golv till tak, nyproduktion till mindre renoveringar och bemanning. Vår personal har de utbildningar som branschen kräver, såsom tex BAS P / BAS U, Allmän ställning, Mobila arbetsplattformar, Fallskydd och Heta Arbeten. Vi är även tecknat kollektivavtal som vi följer!</p>
         </div>
+        <!-- Bilden är nu säkrad i en egen div så den inte spränger layouten -->
         <div class="image-content animate-on-scroll delay-1">
             <img src="{{ url_for('static', filename='images/tak.png') }}" alt="Takarbete">
         </div>
-    </div>
-</section>
+    </section>
+</div>
 
-<!-- TJÄNSTER SECTION (Hallmark Blueprint) -->
-<section id="tjanster" class="services-section">
-    <div class="container service-grid">
+<!-- TJÄNSTER SECTION (Egen wrapper för Bento-grid) -->
+<div class="services-section-wrapper" id="tjanster">
+    <section class="service-grid">
         <!-- Kort 1: Måleri -->
         <div class="service-card animate-on-scroll">
             <span class="service-number">01</span>
@@ -41,7 +44,7 @@
             <a href="{{ url_for('maleri') }}" class="btn-outline">LÄS MER OM MÅLERI</a>
         </div>
         
-        <!-- Kort 2: Golv -->
+        <!-- Kort 2: Golv (Highlight) -->
         <div class="service-card highlight animate-on-scroll delay-1">
             <span class="service-number">02</span>
             <h3>GOLV</h3>
@@ -56,12 +59,12 @@
             <p>Vi hjälper dig i hemmet med enklare snickeriarbeten såsom altanbygge, platsbyggda hyllor och garderober samt enklare renoveringar. Vi gör även kök, badrum och liknande.</p>
             <a href="{{ url_for('snickeri') }}" class="btn-outline">LÄS MER OM SNICKERI</a>
         </div>
-    </div>
-</section>
+    </section>
+</div>
 
-<!-- PROCESS SECTION -->
-<section class="process-section">
-    <div class="container">
+<!-- PROCESS SECTION (Inlindad i en box) -->
+<div class="boxed-section">
+    <section class="section-card">
         <h2 class="animate-on-scroll">Så här går ett projekt till hos vår <span class="text-red-gradient">byggfirma</span></h2>
         
         <div class="process-list">
@@ -108,12 +111,27 @@
                 </div>
             </div>
         </div>
-    </div>
-</section>
+    </section>
+</div>
 
-<!-- KONTAKT SECTION -->
+<!-- KONTAKT SECTION (Redan en box i CSS:en) -->
+ <!-- TRYGGHETS-BOX (ROT & F-skatt) -->
+<div class="boxed-section">
+    <section class="section-card trust-box animate-on-scroll">
+        <div class="trust-icon">
+            <div class="trust-icon">
+    <i class="fas fa-shield-halved"></i>
+</div>
+        </div>
+        <div class="trust-content">
+            <h2>Trygghet med <span class="text-red-gradient">ROT-avdrag & F-skatt</span></h2>
+            <p>Vi är godkända för F-skatt och följer kollektivavtal. Det innebär att du som kund kan känna dig helt trygg när du anlitar oss. Vi hanterar även hela ROT-avdraget direkt på fakturan – vilket ger dig <strong>upp till 50% rabatt på arbetskostnaden</strong> utan att du behöver lyfta ett finger.</p>
+        </div>
+    </section>
+</div>
 <section id="kontakt" class="contact-section-dark">
-    <div class="container contact-container-dark">
+    <!-- Tog bort .container härifrån eftersom boxen redan har marginaler och maxbredd i CSS -->
+    <div class="contact-container-dark">
         
         <div class="contact-info-dark animate-on-scroll">
             <span class="subtitle-dark">— KONTAKT</span>

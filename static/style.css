@@ -1,38 +1,40 @@
 /* ==========================================================================
-   THEME: SWISS INDUSTRIAL EDITORIAL (Hallmark Edition - FINAL)
-   Skräddarsydd för Arbygga Entreprenad HTML-struktur.
+   THEME: WARM MODULAR BENTO / "VENTOBOX" - ROBUST EDITION (Arbygga)
+   Fixar layoutkrasch, sticky navbar och bygger Bento-grid för processen.
    ========================================================================== */
 
-@import url('https://fonts.googleapis.com/css2?family=Archivo+Black&family=Inter:wght@400;500;700;900&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Archivo+Black&family=Inter:wght@400;500;600;700;900&display=swap');
 
 :root {
-    /* Färgpalett (Logotyp) */
-    --primary-color: #151A28;   /* Mörk Marinblå/Svart - Bas */
-    --secondary-color: #1F263B; /* Ljusare Marinblå - Ytor */
-    --accent-color: #A6192E;    /* Djup Röd - Endast accent */
-    --accent-hover: #851325;    /* Mörkare Röd */
-    --silver-color: #9FA2A6;    /* Silver/Grå - Linjer & sekundärtext */
+    /* Färgpalett */
+    --primary-color: #FCFAF6;   /* Äggvita - Kort & Boxar */
+    --bg-body: #F2EBE1;         /* Varm sand - Sidans bakgrund */
+    --secondary-color: #F4EFE8; /* Ljus beige */
     
-    --text-dark: #151A28;
-    --text-light: #F4F4F4;
-    --text-muted: #A0AEC0;
-    --bg-light: #F4F4F4;
-    --bg-dark: #0A0D16;        /* Nästan helt svart */
+    --accent-color: #A6192E;    /* Djup Röd */
+    --accent-hover: #851325;    
+    
+    --text-dark: #151A28;       /* Marinblå/Svart */
+    --text-muted: #5C667A;      
+    --border-color: #E6E1D8;    /* Tunn varm kant */
+    
+    --bg-dark: #151A28;         
+    --text-light: #F9FAFB;      
     
     /* Typografi */
     --font-display: 'Archivo Black', sans-serif;
     --font-body: 'Inter', sans-serif;
     
-    /* Grid & Spacing */
-    --section-padding: 6rem 0; 
-    --hairline: 1px solid rgba(255,255,255,0.1);
-    
-    /* Effekter */
-    --transition: all 0.2s ease-in-out; 
+    /* Spacing & Effekter */
+    --section-padding: 4rem; 
+    --transition: all 0.3s ease-in-out; 
+    --shadow-sm: 0 4px 12px rgba(80, 70, 60, 0.05);
+    --shadow-md: 0 8px 24px rgba(80, 70, 60, 0.08);
+    --radius: 12px;             
 }
 
 /* ==========================================================================
-   01. RESET & BAS
+   01. RESET & BAS (Felsäkert)
    ========================================================================== */
 * { 
     margin: 0; 
@@ -40,176 +42,204 @@
     box-sizing: border-box; 
 }
 
+html {
+    scroll-behavior: smooth;
+    /* Förhindrar att rubriker göms under den sticky navbaren */
+    scroll-padding-top: 100px; 
+}
+
 body {
     font-family: var(--font-body);
-    color: var(--text-light);
-    background-color: var(--primary-color);
+    color: var(--text-dark);
+    background-color: var(--bg-body); 
     line-height: 1.6;
-    display: flex;
-    flex-direction: column;
-    min-height: 100vh;
-    overflow-x: hidden;
     -webkit-font-smoothing: antialiased;
+    overflow-x: hidden; /* Förhindrar horisontell scroll om något sticker ut */
+}
+
+img {
+    max-width: 100%;
+    height: auto;
+    display: block;
 }
 
 h1, h2, h3, h4 { 
     font-family: var(--font-display);
     text-transform: uppercase;
-    color: var(--text-light);
-    line-height: 1.1; 
+    color: var(--text-dark);
+    line-height: 1.2; 
     letter-spacing: -0.02em;
+    word-wrap: break-word;
 }
 
-h2 {
-    font-size: clamp(1.8rem, 3vw, 2.5rem);
-    margin-bottom: 1.5rem;
-}
-
-h3 {
-    font-size: 1.25rem;
-    margin-bottom: 1rem;
-}
-
-.container { 
-    max-width: 1280px; 
-    margin: 0 auto; 
-    padding: 0 2rem; 
-    width: 100%; 
-}
-
-/* Röd gradient-text för Hero & Process (Matchar din HTML) */
-.text-red-gradient { 
-    background: linear-gradient(90deg, #D32F2F, var(--accent-color)); 
-    -webkit-background-clip: text; 
-    -webkit-text-fill-color: transparent; 
-}
+h2 { font-size: clamp(1.8rem, 3vw, 2.5rem); margin-bottom: 1.5rem; }
 
 /* ==========================================================================
    02. TOP BAR & NAVBAR
    ========================================================================== */
 .topbar { 
     background-color: var(--bg-dark); 
-    color: var(--text-muted); 
-    padding: 10px 0; 
+    color: var(--text-light); 
+    padding: 8px 0; 
     font-size: 0.85rem; 
-    border-bottom: var(--hairline); 
 }
 .topbar-content { 
-    display: flex; 
-    justify-content: space-between; 
-    align-items: center; 
+    display: flex; justify-content: space-between; align-items: center; 
+    max-width: 1280px; margin: 0 auto; padding: 0 2rem;
 }
-
-.call-link { 
-    color: var(--text-light); 
-    text-decoration: none; 
-    display: flex; 
-    align-items: center; 
-    gap: 10px; 
-    font-weight: 700; 
-    padding: 4px 12px;
-    border: 1px solid var(--silver-color);
-    border-radius: 2px; 
-    transition: var(--transition); 
-}
-.call-link:hover { 
-    background: var(--accent-color); 
-    border-color: var(--accent-color);
-    color: #fff;
-}
-.call-link i { color: var(--accent-color); transition: var(--transition); }
-.call-link:hover i { color: #fff; }
-
-.topbar-right { display: flex; gap: 20px; }
-.topbar-right a { color: var(--text-muted); text-decoration: none; font-size: 1rem; transition: var(--transition); }
-.topbar-right a:hover { color: var(--text-light); }
+.call-link { color: var(--text-light); text-decoration: none; display: flex; align-items: center; gap: 8px; font-weight: 600; }
+.call-link:hover { color: var(--accent-color); }
+.topbar-right { display: flex; gap: 15px; }
+.topbar-right a { color: var(--text-light); text-decoration: none; }
+.topbar-right a:hover { color: var(--accent-color); }
 
 .navbar {
-    background-color: #fff; 
+    background-color: rgba(252, 250, 246, 0.98);
+    backdrop-filter: blur(10px);
     position: sticky;
     top: 0;
     width: 100%;
-    z-index: 1000;
-    border-bottom: 2px solid var(--primary-color);
+    z-index: 9999; /* Extremt hög för att alltid ligga överst */
+    border-bottom: 1px solid var(--border-color);
 }
-/* Lägg till detta i din CSS-fil, under .navbar */
-.navbar.scrolled {
-    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
-    border-bottom-color: transparent;
-}
+.navbar.scrolled { box-shadow: var(--shadow-sm); border-bottom-color: transparent; }
+
 .nav-container { 
-    display: flex; 
-    justify-content: space-between; 
-    align-items: center; 
-    max-width: 1280px; 
-    margin: 0 auto; 
-    padding: 0 2rem; 
-    height: 80px; 
+    display: flex; justify-content: space-between; align-items: center; 
+    max-width: 1280px; margin: 0 auto; padding: 0 2rem; height: 80px; 
 }
-
-.logo { display: flex; align-items: center; height: 100%; }
-.logo img {
-    height: 97px; 
-    width: auto;
-    display: block;
-    transition: var(--transition);
-    margin: 0; 
-}
-.logo img:hover { transform: scale(1.02); }
-
-.hamburger {
-    display: none;
-    background: none;
-    border: none;
-    font-size: 1.8rem;
-    color: var(--primary-color);
-    cursor: pointer;
-}
+.logo img { height: 75px; width: auto; }
 
 .nav-links { list-style: none; display: flex; align-items: center; gap: 30px; }
 .nav-links a { 
-    color: var(--text-dark); 
-    text-decoration: none; 
-    font-weight: 700; 
-    font-size: 0.85rem; 
-    text-transform: uppercase;
-    letter-spacing: 0.05em;
-    transition: var(--transition); 
+    color: var(--text-dark); text-decoration: none; font-weight: 600; font-size: 0.85rem; 
+    text-transform: uppercase; transition: var(--transition); 
 }
 .nav-links a:hover { color: var(--accent-color); }
 
 .btn-nav {
-    background-color: var(--accent-color);
-    color: #fff !important;
-    padding: 10px 20px;
-    border-radius: 2px;
+    background-color: var(--accent-color); color: #fff !important;
+    padding: 10px 24px; /* Jag ökade sidopaddingen lite för snyggare proportioner */
+    border-radius: 50px; /* ÄNDRAD HÄR */
     border: 2px solid var(--accent-color);
+}
+.btn-nav:hover { background-color: var(--text-dark); border-color: var(--text-dark); }
+/* ==========================================================================
+   DROPDOWN MENY (Tjänster)
+   ========================================================================== */
+.dropdown {
+    position: relative;
+    display: inline-block;
+}
+
+/* Själva menyn som fälls ut */
+/* Själva menyn som fälls ut */
+.dropdown-content {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 50%;
+    transform: translateX(-50%);
+    background-color: var(--primary-color); 
+    min-width: 240px;
+    box-shadow: var(--shadow-md);
+    border-radius: 8px; 
+    border: 1px solid var(--border-color);
+    z-index: 1000;
+    
+    /* DESSA RADER TAR BORT PUNKTERNA OCH MARGINALEN */
+    list-style: none;
+    padding: 0.5rem 0;
+    margin: 10px 0 0 0; 
+}
+
+/* Ser till att list-elementen inte heller får punkter */
+.dropdown-content li {
+    list-style: none;
+}
+
+/* En osynlig brygga så menyn inte stängs direkt när man rör musen */
+.dropdown::after {
+    content: '';
+    position: absolute;
+    top: 100%;
+    left: 0;
+    width: 100%;
+    height: 15px; 
+}
+
+/* Visa menyn vid hover */
+.dropdown:hover .dropdown-content {
+    display: block;
+    animation: fadeInDown 0.2s ease-in-out;
+}
+
+/* Styling av länkarna i menyn */
+.dropdown-content a {
+    color: var(--text-dark);
+    padding: 12px 20px;
+    text-decoration: none;
+    display: block;
+    font-size: 0.9rem;
+    font-weight: 500;
+    text-transform: none; /* Gör inte texten versaler */
+    letter-spacing: normal;
     transition: var(--transition);
 }
-.btn-nav:hover { 
-    background-color: var(--primary-color); 
-    border-color: var(--primary-color);
+
+/* Hover-effekt på länkar i menyn */
+.dropdown-content a:hover {
+    background-color: var(--secondary-color);
+    color: var(--accent-color);
+    padding-left: 25px; /* Liten snygg glid-effekt */
+}
+
+/* Rotation på pilen när man hovrar */
+.dropdown:hover .fa-chevron-down {
+    transform: rotate(180deg);
+    transition: transform 0.2s ease;
+}
+
+/* Animation för att fälla ut menyn mjukt */
+@keyframes fadeInDown {
+    from { opacity: 0; transform: translate(-50%, -10px); }
+    to { opacity: 1; transform: translate(-50%, 0); }
 }
 
 /* ==========================================================================
-   03. HERO SECTION
+   03. HERO SECTION (Stor Bento-box)
    ========================================================================== */
+.hero-wrapper {
+    /* Ökar maxbredden så den tar upp mer av skärmen */
+    max-width: 1440px; 
+    /* Minskar marginalen uppåt så den kommer närmare navbaren */
+    margin: 1rem auto; 
+    padding: 0 1rem;
+}
 .hero-new {
-    min-height: 80vh; 
-    background-image: linear-gradient(to right, rgba(21, 26, 40, 0.95) 0%, rgba(21, 26, 40, 0.7) 100%), url('images/hero-bg.png'); 
+    background-color: var(--primary-color);
+    border-radius: var(--radius);
+    border: 1px solid var(--border-color);
+    box-shadow: var(--shadow-md);
+    
+    /* ÖKAR HÖJDEN: Från 65vh till 85vh för maximal impact */
+    min-height: 85vh; 
+    
+    background-image: linear-gradient(to right, rgba(45, 42, 38, 0.85) 0%, rgba(45, 42, 38, 0.4) 100%), url('images/hero-bg.png'); 
     background-size: cover;
     background-position: center;
-    position: relative;
-    display: flex;
+    display: flex; 
     align-items: center;
-    border-bottom: 4px solid var(--accent-color);
+    
+    /* ÖKAR DEN INRE LUFTEN: Mer padding gör att texten får plats bättre */
+    padding: 6rem 5rem; 
 }
 
-.hero-content-new { position: relative; z-index: 10; max-width: 800px; }
+.hero-content-new { position: relative; z-index: 10; max-width: 700px; }
 
 .hero-company-name { 
     color: var(--accent-color); 
-    font-size: 0.9rem; 
+    font-size: 0.85rem; 
     font-weight: 900; 
     letter-spacing: 0.1em; 
     text-transform: uppercase; 
@@ -217,429 +247,441 @@ h3 {
     margin-bottom: 1rem; 
     border-bottom: 2px solid var(--accent-color);
     padding-bottom: 0.5rem;
-    
-    /* NYTT: Lätt vit kontur för bättre läsbarhet */
+
+    /* LÄGG TILL DESSA RADER FÖR VIT KONTUR & GLÖD */
     text-shadow: 
         -1px -1px 0 #fff,  
          1px -1px 0 #fff,
         -1px  1px 0 #fff,
-         1px  1px 0 #fff;
+         1px  1px 0 #fff,
+         0px 0px 10px rgba(255, 255, 255, 0.8); 
 }
 
 .hero-content-new h1 { 
-    color: var(--text-light); 
+    color: #FFFFFF; /* Vit text mot mörk bakgrund */
     font-size: clamp(2.5rem, 5vw, 4.5rem); 
     margin-bottom: 1.5rem; 
-    text-shadow: 0 4px 10px rgba(0,0,0,0.3);
 }
 
 .hero-desc { 
-    color: var(--silver-color); 
-    font-size: 1.1rem; 
-    max-width: 550px; 
-    margin-bottom: 2.5rem; 
-    font-weight: 500;
-    border-left: 2px solid var(--accent-color);
-    padding-left: 1rem;
+    color: rgba(255, 255, 255, 0.9); 
+    font-size: 1.1rem; max-width: 550px; margin-bottom: 2rem; 
+    border-left: 3px solid var(--accent-color); padding-left: 1rem;
 }
 
-.hero-buttons { display: flex; gap: 1rem; align-items: center; }
+.hero-buttons { display: flex; gap: 1rem; flex-wrap: wrap; }
 
 .btn-hero-primary {
-    display: inline-flex; 
-    background-color: var(--accent-color);
-    color: #fff; 
-    padding: 1rem 2rem; 
-    font-family: var(--font-body);
-    font-size: 0.95rem; 
-    font-weight: 700; 
-    text-transform: uppercase;
-    letter-spacing: 0.05em;
-    text-decoration: none;
-    border-radius: 2px; 
-    border: 2px solid var(--accent-color); 
-    transition: var(--transition); 
+    background-color: var(--accent-color); color: #fff; padding: 1rem 2.5rem; /* Ökad padding */
+    font-weight: 700; text-transform: uppercase; text-decoration: none;
+    border-radius: 50px; /* ÄNDRAD HÄR */
+    border: 2px solid var(--accent-color); transition: var(--transition);
 }
-.btn-hero-primary:hover { background-color: var(--accent-hover); border-color: var(--accent-hover); }
+.btn-hero-primary:hover { background-color: #fff; color: var(--text-dark); border-color: #fff; }
+
 
 .btn-hero-outline {
-    display: inline-flex; 
-    background-color: transparent; 
-    color: var(--text-light); 
-    padding: 1rem 2rem;
-    font-family: var(--font-body);
-    font-size: 0.95rem; 
-    font-weight: 700; 
-    text-transform: uppercase;
-    letter-spacing: 0.05em;
-    text-decoration: none; 
-    border-radius: 2px; 
-    border: 2px solid var(--silver-color);
-    transition: var(--transition); 
-    align-items: center; 
-    gap: 10px;
+    background-color: transparent; color: #FFFFFF; padding: 1rem 2.5rem; /* Ökad padding */
+    font-weight: 700; text-transform: uppercase; text-decoration: none; 
+    border-radius: 50px; /* ÄNDRAD HÄR */
+    border: 2px solid #FFFFFF; transition: var(--transition);
+    display: inline-flex; align-items: center; gap: 10px;
 }
-.btn-hero-outline:hover { background-color: var(--silver-color); color: var(--primary-color); }
+.btn-hero-outline:hover { background-color: #FFFFFF; color: var(--text-dark); }
 
 /* ==========================================================================
-   04. OM OSS SECTION (Fixad bild och layout)
+   04. OM OSS (Bento-box med robust grid)
    ========================================================================== */
-.about-section { padding: var(--section-padding); background-color: var(--primary-color); }
+.boxed-section {
+    max-width: 1280px; margin: 2rem auto; padding: 0 2rem;
+}
+
+.section-card {
+    background-color: var(--primary-color);
+    border-radius: var(--radius); border: 1px solid var(--border-color);
+    box-shadow: var(--shadow-sm); padding: var(--section-padding);
+}
 
 .split-layout { 
     display: grid; 
     grid-template-columns: 1fr 1fr; 
-    gap: 4rem; 
+    gap: 3rem; 
     align-items: center; 
 }
 
-.text-content h2 { 
-    font-size: clamp(1.8rem, 3vw, 2.5rem); 
-    margin-bottom: 1rem; 
-    border-bottom: 2px solid var(--accent-color); 
-    padding-bottom: 1rem; 
-}
-.text-content p { margin-bottom: 1rem; font-size: 1rem; color: var(--text-muted); }
+/* Hindrar bilden från att spränga layouten */
+.text-content { min-width: 0; } 
+.image-content { min-width: 0; height: 100%; display: flex; }
 
-.image-content { 
-    width: 100%; 
-    height: 100%; 
-    display: flex;
-    align-items: center;
-}
-
-/* Låser bilden så den inte blir för stor och linjerar med texten */
 .image-content img { 
     width: 100%; 
-    max-height: 450px; 
-    object-fit: cover; 
-    border-radius: 2px; 
-    border-left: 4px solid var(--accent-color);
-    display: block; 
+    height: 100%;
+    max-height: 450px;
+    object-fit: cover; /* Gör att bilden fyller ytan snyggt utan att förvrängas */
+    border-radius: 8px; 
+    box-shadow: var(--shadow-sm); 
 }
+
+.text-content h2 { position: relative; padding-bottom: 1rem; margin-bottom: 1rem; }
+.text-content h2::after {
+    content: ''; position: absolute; bottom: 0; left: 0;
+    width: 50px; height: 3px; background-color: var(--accent-color);
+}
+.text-content p { margin-bottom: 1rem; color: var(--text-muted); }
 
 /* ==========================================================================
-   05. TJÄNSTER SECTION (Hallmark Blueprint Style)
+   05. PROCESS (Bento Grid istället för tidslinje)
    ========================================================================== */
-.services-section { padding: var(--section-padding); background-color: var(--secondary-color); border-top: var(--hairline); }
-.service-grid { 
-    display: grid; 
-    grid-template-columns: repeat(3, 1fr); 
-    gap: 0; 
-    border: 1px solid var(--silver-color); 
-}
-
-.service-card {
-    background: transparent; 
-    padding: 3rem 2.5rem; 
-    border-radius: 0; 
-    border-right: 1px solid var(--silver-color); 
-    transition: var(--transition);
-    display: flex; 
-    flex-direction: column; 
-    align-items: flex-start;
-    position: relative;
-}
-.service-card:last-child { border-right: none; }
-
-/* Röd linje som växer fram vid hover */
-.service-card::before {
-    content: '';
-    position: absolute;
-    top: 0; left: 0;
-    width: 100%; height: 4px;
-    background-color: var(--accent-color);
-    transform: scaleX(0);
-    transform-origin: left;
-    transition: transform 0.3s ease-out;
-}
-.service-card:hover::before { transform: scaleX(1); }
-
-/* Siffror istället för ikoner (01, 02, 03) */
-.service-number {
-    font-family: var(--font-display);
-    font-size: 3.5rem;
-    color: rgba(255, 255, 255, 0.1); 
-    line-height: 1;
-    margin-bottom: 2rem;
-    transition: var(--transition);
-}
-.service-card:hover .service-number { color: var(--accent-color); }
-
-/* Highlight-kortet (Golv) */
-.service-card.highlight { 
-    background: var(--accent-color); 
-    border-right: 1px solid var(--accent-color);
-}
-.service-card.highlight::before { display: none; } 
-.service-card.highlight .service-number { color: rgba(0, 0, 0, 0.2); }
-.service-card.highlight:hover .service-number { color: rgba(0, 0, 0, 0.3); }
-
-.service-card h3 { 
-    font-family: var(--font-display); 
-    font-weight: 400; 
-    margin-bottom: 1rem; 
-    font-size: 1.5rem; 
-    text-transform: uppercase;
-    color: var(--text-light);
-    letter-spacing: -0.02em;
-}
-.service-card p { 
-    margin-bottom: 2.5rem; 
-    font-size: 1rem; 
-    color: var(--text-muted); 
-    flex-grow: 1; 
-    line-height: 1.6;
-}
-
-.service-card.highlight h3, 
-.service-card.highlight p { color: #fff; }
-
-/* Knappar i tjänstekorten */
-.btn-outline, .btn-solid {
-    display: inline-flex; 
-    justify-content: center;
-    padding: 0.8rem 1.5rem; 
-    text-decoration: none; 
-    font-size: 0.85rem;
-    font-weight: 700; 
-    text-transform: uppercase;
-    letter-spacing: 0.1em;
-    border-radius: 0; 
-    transition: var(--transition); 
-    width: 100%;
-}
-
-.btn-outline { 
-    border: 1px solid var(--silver-color); 
-    color: var(--text-light); 
-}
-.btn-outline:hover { 
-    background: var(--silver-color); 
-    color: var(--primary-color); 
-}
-
-.btn-solid { 
-    background: #fff; 
-    color: var(--accent-color); 
-    border: 1px solid #fff; 
-}
-.btn-solid:hover { 
-    background: var(--primary-color); 
-    color: #fff; 
-    border-color: var(--primary-color); 
-}
-
-/* ==========================================================================
-   06. PROCESS SECTION (Tidslinje)
-   ========================================================================== */
-.process-section { padding: var(--section-padding); background-color: var(--primary-color); }
-.process-section h2 { text-align: left; margin-bottom: 3rem; }
-
+/* Vi stylar om process-listan till ett grid av kort */
 .process-list { 
-    display: flex; 
-    flex-direction: column; 
-    max-width: 750px; 
-    border-left: 2px solid var(--silver-color); 
-    padding-left: 2rem; 
+    display: grid; 
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); 
+    gap: 1.5rem; 
+    margin-top: 2rem;
+    border-left: none; /* Tar bort den gamla linjen */
+    padding-left: 0;
 }
 
-.process-step {
+.process-step { 
+    background: var(--secondary-color);
+    padding: 2rem; 
+    border-radius: var(--radius);
+    border: 1px solid var(--border-color);
     position: relative;
-    padding: 1.5rem 0; 
-    transition: var(--transition); 
+    transition: var(--transition);
+    display: flex;
+    flex-direction: column;
 }
-.process-step:hover { transform: translateX(5px); }
 
-.process-step::before {
-    content: '';
-    position: absolute;
-    left: -2.4rem; 
-    top: 2.1rem;
-    width: 12px;
-    height: 12px;
-    background-color: var(--accent-color);
-    border-radius: 50%;
+.process-step:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-sm);
+    border-color: var(--accent-color);
 }
+
+/* Tar bort den gamla tidslinjepunkten */
+.process-step::before { display: none; }
 
 .step-number { 
     font-family: var(--font-display); 
-    font-size: 1.2rem; 
-    color: var(--accent-color); 
-    display: block;
-    margin-bottom: 0.3rem;
+    font-size: 2.5rem; 
+    color: rgba(166, 25, 46, 0.15); /* Ljus röd siffra */
+    line-height: 1;
+    margin-bottom: 0.5rem; 
+    display: block; 
 }
+
 .step-content h4 { 
-    font-family: var(--font-body); 
-    font-size: 1.1rem; 
+    font-size: 1.2rem; 
     font-weight: 700; 
-    color: var(--text-light);
-    margin-bottom: 0.3rem; 
-    text-transform: none;
+    color: var(--text-dark); 
+    text-transform: uppercase; 
+    margin-bottom: 0.5rem;
+    font-family: var(--font-display);
 }
+
 .step-content p { font-size: 0.95rem; color: var(--text-muted); }
 
 /* ==========================================================================
-   07. KONTAKT SECTION
+   06. TJÄNSTER (Bento Grid)
    ========================================================================== */
-.contact-section-dark { background-color: var(--bg-dark); padding: var(--section-padding); border-top: 4px solid var(--accent-color); }
-.contact-container-dark { display: grid; grid-template-columns: 1fr 1.2fr; gap: 4rem; }
-
-.subtitle-dark { 
-    color: var(--accent-color); 
-    font-size: 0.85rem; 
-    letter-spacing: 0.1em; 
-    display: inline-block; 
-    margin-bottom: 1rem; 
-    font-weight: 900; 
-    text-transform: uppercase;
-    border-bottom: 2px solid var(--accent-color);
-    padding-bottom: 0.3rem;
+.services-section-wrapper {
+    max-width: 1280px; margin: 2rem auto; padding: 0 2rem;
 }
-.contact-info-dark h2 { font-size: clamp(2rem, 3vw, 3rem); margin-bottom: 1rem; color: #fff; }
-.contact-info-dark > p { color: var(--silver-color); margin-bottom: 2rem; font-size: 1rem; }
+.services-header { margin-bottom: 2rem; }
 
-.info-item-dark { display: flex; align-items: center; gap: 1.2rem; margin-bottom: 1.2rem; padding-bottom: 1.2rem; border-bottom: var(--hairline); }
-.icon-box-dark { background: rgba(255,255,255,0.05); width: 40px; height: 40px; display: flex; align-items: center; justify-content: center; border-radius: 2px; font-size: 1rem; color: var(--accent-color); border: 1px solid rgba(255,255,255,0.1); }
-.info-label-dark { font-size: 0.75rem; color: var(--text-muted); letter-spacing: 0.05em; display: block; margin-bottom: 0.1rem; text-transform: uppercase; font-weight: 700; }
+.service-grid { 
+    display: grid; 
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); 
+    gap: 1.5rem; 
+}
+
+.service-card {
+    background: var(--primary-color); 
+    padding: 2.5rem 2rem; 
+    border-radius: var(--radius); 
+    border: 1px solid var(--border-color);
+    box-shadow: var(--shadow-sm);
+    transition: var(--transition);
+    display: flex; flex-direction: column; 
+}
+.service-card:hover { box-shadow: var(--shadow-md); transform: translateY(-4px); border-color: var(--accent-color); }
+
+.service-number {
+    font-family: var(--font-display); font-size: 3rem;
+    color: var(--secondary-color); line-height: 1; margin-bottom: 1.5rem;
+}
+.service-card:hover .service-number { color: rgba(166, 25, 46, 0.2); }
+
+.service-card h3 { font-size: 1.4rem; color: var(--text-dark); margin-bottom: 0.8rem; }
+.service-card p { font-size: 0.95rem; color: var(--text-muted); flex-grow: 1; margin-bottom: 2rem; }
+
+.service-card.highlight { background: var(--text-dark); border-color: var(--text-dark); }
+.service-card.highlight .service-number { color: rgba(255, 255, 255, 0.15); }
+.service-card.highlight h3, .service-card.highlight p { color: var(--text-light); }
+
+/* Knappar */
+.btn-outline, .btn-solid {
+    display: inline-flex; justify-content: center; padding: 0.8rem 1.5rem; 
+    text-decoration: none; font-size: 0.85rem; font-weight: 700; 
+    text-transform: uppercase; 
+    border-radius: 50px; /* ÄNDRAD HÄR */
+    transition: var(--transition); width: 100%;
+}
+.btn-outline { border: 1px solid var(--border-color); color: var(--text-dark); background: transparent; }
+.btn-outline:hover { border-color: var(--text-dark); background: var(--text-dark); color: var(--primary-color); }
+.btn-solid { background: var(--accent-color); color: #fff; border: 1px solid var(--accent-color); }
+.btn-solid:hover { background: var(--primary-color); color: var(--text-dark); border-color: var(--primary-color); }
+
+/* ==========================================================================
+   07. KONTAKT (Bento-box)
+   ========================================================================== */
+.contact-section-dark { 
+    background-color: var(--text-dark); color: var(--text-light);
+    border-radius: var(--radius); margin: 2rem auto; max-width: 1280px;
+    padding: var(--section-padding); box-shadow: var(--shadow-md);
+}
+.contact-container-dark { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; align-items: start; }
+
+.subtitle-dark { color: var(--accent-color); font-weight: 900; text-transform: uppercase; margin-bottom: 1rem; }
+.contact-info-dark h2 { color: #fff; font-size: clamp(2rem, 3vw, 2.5rem); margin-bottom: 1rem; }
+.contact-info-dark > p { color: #A0AEC0; margin-bottom: 2rem; }
+
+.info-item-dark { display: flex; align-items: center; gap: 1rem; margin-bottom: 1rem; padding-bottom: 1rem; border-bottom: 1px solid rgba(255,255,255,0.1); }
+.icon-box-dark { background: rgba(255,255,255,0.1); width: 40px; height: 40px; display: flex; align-items: center; justify-content: center; border-radius: 6px; color: var(--accent-color); }
+.info-label-dark { font-size: 0.75rem; color: #A0AEC0; text-transform: uppercase; font-weight: 700; display: block; }
 .info-value-dark { font-size: 1rem; font-weight: 500; color: #fff; }
 
-.form-row-dark { display: flex; gap: 1.2rem; }
-.form-group-dark { margin-bottom: 1.2rem; width: 100%; }
-.form-group-dark label { display: block; font-size: 0.75rem; color: var(--silver-color); margin-bottom: 0.4rem; letter-spacing: 0.05em; text-transform: uppercase; font-weight: 700; }
+.form-row-dark { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+.form-group-dark { margin-bottom: 1rem; width: 100%; }
+.form-group-dark label { display: block; font-size: 0.75rem; color: #A0AEC0; margin-bottom: 0.4rem; text-transform: uppercase; font-weight: 700; }
 
 .form-group-dark input, .form-group-dark select, .form-group-dark textarea {
-    width: 100%; padding: 0.8rem; background: var(--primary-color); border: 1px solid rgba(255,255,255,0.2);
-    color: #fff; border-radius: 2px; font-family: var(--font-body); font-size: 0.95rem; transition: var(--transition);
+    width: 100%; padding: 0.8rem; background: #1F263B; /* Lite ljusare än bakgrunden för kontrast */
+    border: 1px solid rgba(255,255,255,0.1); color: #fff; border-radius: 6px; font-family: var(--font-body);
 }
 .form-group-dark input:focus, .form-group-dark select:focus, .form-group-dark textarea:focus { 
-    outline: none; 
-    border-color: var(--accent-color); 
-    background: var(--secondary-color); 
+    outline: none; border-color: var(--accent-color); background: #252e45;
 }
 
 .btn-submit-dark {
     width: 100%; padding: 1rem; background: var(--accent-color);
-    color: #fff; border: none; border-radius: 2px; font-size: 0.95rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em;
-    cursor: pointer; transition: var(--transition); 
+    color: #fff; border: none; 
+    border-radius: 50px; /* ÄNDRAD HÄR */
+    font-weight: 700; text-transform: uppercase;
+    cursor: pointer; margin-top: 0.5rem;
 }
 .btn-submit-dark:hover { background: var(--accent-hover); }
 
 /* ==========================================================================
    08. FOOTER
    ========================================================================== */
-.site-footer { background-color: #05070A; color: var(--text-muted); padding: 4rem 0 2rem 0; font-size: 0.85rem; }
-.footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 3rem; padding-bottom: 2rem; border-bottom: var(--hairline); }
-
-.footer-logo { 
-    height: 70px; 
-    width: auto; 
-    margin-bottom: 1rem; 
-    background-color: #ffffff; 
-    padding: 8px 12px; 
-    border-radius: 2px; 
-    display: inline-block;
+.site-footer { 
+    background: var(--bg-dark); color: var(--text-light); padding: 4rem 0 2rem 0; font-size: 0.85rem; margin-top: 4rem;
 }
+.footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 3rem; max-width: 1280px; margin: 0 auto; padding: 0 2rem 2rem 2rem; border-bottom: 1px solid rgba(255,255,255,0.1); }
 
-.brand-col h3 { color: #fff; font-family: var(--font-body); font-weight: 900; font-size: 1rem; margin-bottom: 0.5rem; text-transform: uppercase; }
-.brand-col p { margin-bottom: 0.5rem; }
-.small-text { font-size: 0.75rem; color: var(--text-muted); margin-bottom: 1.2rem !important; }
-.brand-col address p, .opening-hours p { margin-bottom: 0.4rem; display: flex; align-items: center; gap: 10px; }
-
-.social-links { margin-top: 1rem; display: flex; gap: 15px; }
-.social-links a { color: var(--text-muted); font-size: 1.1rem; transition: var(--transition); }
-.social-links a:hover { color: var(--accent-color); }
-
-.footer-col h4 { color: #fff; font-family: var(--font-body); font-weight: 900; font-size: 0.9rem; margin-bottom: 1.2rem; text-transform: uppercase; letter-spacing: 0.05em; }
+.footer-logo { height: 60px; background-color: #ffffff; padding: 6px 10px; border-radius: 6px; display: inline-block; margin-bottom: 1rem; }
+.footer-col h4, .brand-col h3 { color: #fff; font-weight: 900; text-transform: uppercase; margin-bottom: 1rem; font-family: var(--font-body);}
 .footer-col ul { list-style: none; }
 .footer-col ul li { margin-bottom: 0.6rem; }
-.footer-col ul a { color: var(--text-muted); text-decoration: none; transition: var(--transition); }
+.footer-col ul a, .brand-col p { color: #A0AEC0; text-decoration: none; }
 .footer-col ul a:hover { color: #fff; }
 
-.footer-bottom { padding: 1.5rem 0 0; text-align: left; font-size: 0.75rem; color: var(--text-muted); }
+.social-links { margin-top: 1rem; display: flex; gap: 15px; }
+.social-links a { color: #A0AEC0; font-size: 1.1rem; }
+.social-links a:hover { color: var(--accent-color); }
+
+.footer-bottom { padding: 1.5rem 2rem 0 2rem; text-align: left; font-size: 0.75rem; color: #A0AEC0; max-width: 1280px; margin: 0 auto; }
 
 /* ==========================================================================
-   09. RESPONSIVITET
+   09. RESPONSIVITET (Felsäker stapling)
    ========================================================================== */
 @media (max-width: 992px) {
-    /* Tvinga allt att stapla på surfplatta/mobil */
-    .split-layout, .contact-container-dark, .service-grid { 
-        grid-template-columns: 1fr !important; 
-        gap: 2rem; 
-    }
-    .footer-grid { grid-template-columns: 1fr 1fr; gap: 2rem; }
-    
-    .service-grid { border: none; }
-    .service-card { 
-        border: 1px solid var(--silver-color); 
-        margin-bottom: 1rem; 
-        border-right: 1px solid var(--silver-color); 
-    }
-    .service-card.highlight { border-color: var(--accent-color); }
-    
-    /* Fixa bilderna så de blir stora och fina istället för små miniatyrer */
-    .image-content { height: auto !important; }
-    .image-content img { 
-        max-height: none !important; 
-        width: 100% !important; 
-        height: auto !important;
-    }
+    .split-layout, .contact-container-dark { grid-template-columns: 1fr; }
+    .footer-grid { grid-template-columns: 1fr 1fr; }
+    .hero-new { padding: 3rem 2rem; }
 }
 
 @media (max-width: 768px) {
-    /* Topbar & Navbar */
-    .call-link { font-size: 0.75rem; padding: 4px 10px; }
-    .topbar-right { display: none; }
-    
-    .nav-container { height: 70px; } 
-    .logo img { height: 55px; } 
-    
-    .hamburger { 
-        display: block; 
-        position: relative;
-        z-index: 1001; 
-    }
-    
+    /* Mobilmeny - förutsätter att du har en knapp med klassen .hamburger i HTML */
+    .hamburger { display: block; background: none; border: none; font-size: 1.8rem; cursor: pointer; color: var(--text-dark); }
     .nav-links {
-        display: none;
-        position: absolute;
-        top: 100%;
-        left: 0;
+        display: none; position: absolute; top: 100%; left: 0; width: 100%;
+        background: var(--primary-color); flex-direction: column; padding: 1.5rem; gap: 1rem;
+        border-bottom: 1px solid var(--border-color); box-shadow: var(--shadow-md);
+    }
+    .nav-links.active { display: flex; }
+
+    .hero-wrapper, .boxed-section, .services-section-wrapper { padding: 0 1rem; }
+    .section-card, .hero-new, .contact-section-dark { padding: 2rem 1.5rem; }
+    
+    .hero-buttons { flex-direction: column; align-items: stretch; }
+    .form-row-dark { grid-template-columns: 1fr; }
+    .footer-grid { grid-template-columns: 1fr; }
+}
+@media (max-width: 768px) {
+    /* ... din befintliga mobilanpassning ... */
+
+    /* Dropdown på mobil */
+    .dropdown { width: 100%; }
+    
+    /* Själva menyn som fälls ut */
+@media (max-width: 768px) {
+    /* ... din befintliga mobilanpassning ... */
+
+    /* Dropdown på mobil */
+    .dropdown { width: 100%; }
+    
+    .dropdown-content {
+        position: static; /* Gör att den puttar ner innehållet istället för att flyga över */
+        display: none; 
+        box-shadow: none;
+        border: none;
+        background-color: transparent;
+        transform: none;
+        padding: 0 0 0 1.5rem; 
+        margin-top: 0;
         width: 100%;
-        background: #fff;
+    }
+    
+    .dropdown:focus-within .dropdown-content {
+        display: block;
+    }
+    
+    .dropdown-content a {
+        padding: 8px 0;
+        color: var(--text-muted);
+    }
+    
+    .dropdown-content a:hover {
+        padding-left: 5px;
+        background-color: transparent;
+        color: var(--accent-color);
+    }
+}
+    
+    /* På mobil visas menyn när man klickar (via :focus-within) */
+    .dropdown:focus-within .dropdown-content {
+        display: block;
+    }
+    
+    .dropdown-content a {
+        padding: 8px 0;
+        color: var(--text-muted);
+    }
+    
+    .dropdown-content a:hover {
+        padding-left: 5px;
+        background-color: transparent;
+        color: var(--accent-color);
+    }
+}
+/* ==========================================================================
+   TILLÄGG: STYLING FÖR UNDERSIDOR (Golv, Måleri, Snickeri)
+   ========================================================================== */
+
+/* Mindre Hero för undersidor */
+.service-page-hero {
+    min-height: 40vh; 
+    background-color: var(--text-dark);
+    background-image: linear-gradient(to right, rgba(21, 26, 40, 0.85) 0%, rgba(21, 26, 40, 0.6) 100%), url('images/hero-bg.png'); 
+    background-size: cover;
+    background-position: center;
+    display: flex;
+    align-items: center;
+    
+    /* ÄNDRA DENNA RAD: Från 4rem 0 till 4rem 2rem */
+    padding: 4rem 2rem; 
+    
+    margin-bottom: 2rem;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.service-page-hero h1 {
+    color: #FFFFFF;
+    font-size: clamp(2.5rem, 5vw, 4rem);
+    margin-bottom: 1rem;
+}
+
+/* Snygg lista med bockar */
+.service-list {
+    list-style: none;
+    padding: 0;
+    margin: 1.5rem 0 2rem 0;
+}
+
+.service-list li {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 0.8rem;
+    font-size: 1.05rem;
+    color: var(--text-dark);
+    font-weight: 500;
+}
+
+.service-list i {
+    color: var(--accent-color);
+    font-size: 1.2rem;
+}
+/* ==========================================================================
+   TRYGGHETS-BOX (ROT & F-skatt)
+   ========================================================================== */
+.trust-box {
+    display: flex;
+    align-items: center;
+    gap: 2.5rem;
+    background-color: var(--primary-color); /* Äggvita */
+    border-left: 6px solid var(--accent-color); /* Röd accent-list på vänsterkanten */
+    padding: 2.5rem 3rem;
+    margin-top: -1rem; /* Drar upp den lite snyggt mot sektionen ovanför */
+    margin-bottom: 2rem;
+}
+
+.trust-icon {
+    font-size: 3rem;
+    color: var(--accent-color);
+    background-color: var(--secondary-color);
+    width: 90px;
+    height: 90px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    flex-shrink: 0; /* Hindrar ikonen från att tryckas ihop */
+    box-shadow: var(--shadow-sm);
+}
+
+.trust-content h2 {
+    font-size: 1.6rem;
+    margin-bottom: 0.5rem;
+    letter-spacing: -0.01em;
+}
+
+.trust-content p {
+    color: var(--text-muted);
+    font-size: 1.05rem;
+    margin-bottom: 0;
+    line-height: 1.7;
+}
+
+/* Mobilanpassning för trygghetsboxen */
+@media (max-width: 768px) {
+    .trust-box {
         flex-direction: column;
-        padding: 1.5rem;
-        box-shadow: 0 10px 15px rgba(0,0,0,0.1);
-        gap: 1.2rem;
-        z-index: 1000; 
-    }
-    .nav-links.active { 
-        display: flex !important; 
-    }
-
-    /* Hero-sektion (Större marginaler och anpassad text) */
-    .hero-new { 
-        min-height: 75vh; 
-        padding: 4rem 0;
-    }
-    .hero-content-new h1 { 
-        font-size: 2.5rem; /* Förhindrar att texten flyter utanför skärmen */
-        word-wrap: break-word;
-    }
-    .hero-buttons { flex-direction: column; align-items: stretch; gap: 1rem; }
-    .btn-hero-primary, .btn-hero-outline { width: 100%; justify-content: center; }
-
-    /* Sektioner & Marginaler (Ger mer luft på mobilen) */
-    .container { padding: 0 1.25rem; } /* Lite mindre sidopadding för att maximera utrymmet */
-    .about-section, .services-section, .process-section, .contact-section-dark { 
-        padding: 3rem 0; 
+        text-align: center;
+        gap: 1.5rem;
+        padding: 2rem 1.5rem;
+        border-left: none;
+        border-top: 6px solid var(--accent-color); /* Flyttar den röda listen till toppen på mobil */
     }
     
-    /* Kontaktformulär */
-    .contact-info-dark h2 { font-size: 2rem; }
-    .form-row-dark { flex-direction: column; gap: 0; }
+    .trust-content h2 {
+        font-size: 1.4rem;
+    }
     
-    /* Footer */
-    .footer-grid { grid-template-columns: 1fr; gap: 2rem; }
-    .footer-logo { height: 60px; }
+    .trust-content p {
+        font-size: 1rem;
+    }
 }

@@ -5,14 +5,21 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Arbygga Entreprenad AB | Byggfirma i Stockholm</title>
     
-    <!-- Din CSS-fil (Tvingar ny laddning med ?v=102) -->
-    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}?v=102">
+    <!-- Din CSS-fil (Tvingar ny laddning med ?v=103) -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}?v=107">
     
     <!-- Google Fonts -->
     <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Inter:wght@400;500;700;900&display=swap" rel="stylesheet">
     
     <!-- Font Awesome -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- Liten fix för att gömma hamburgermenyn på datorn -->
+    <style>
+        @media (min-width: 769px) {
+            .hamburger { display: none !important; }
+        }
+    </style>
 </head>
 <body>
 
@@ -26,9 +33,9 @@
                 </a>
             </div>
             <div class="topbar-right">
-                <a href="#"><i class="fab fa-facebook-f"></i></a>
-                <a href="#"><i class="fab fa-instagram"></i></a>
-                <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
             </div>
         </div>
     </div>
@@ -40,28 +47,41 @@
                 <img src="{{ url_for('static', filename='images/logo.png') }}" alt="Arbygga Entreprenad">
             </a>
             
-            <!-- HAMBURGERMENY -->
-            <button class="hamburger" id="hamburger" aria-label="Meny">
+            <!-- HAMBURGERMENY (Syns bara på mobil) -->
+            <button class="hamburger" id="hamburger" aria-label="Öppna meny">
                 <i class="fas fa-bars"></i>
             </button>
 
             <!-- LÄNKAR -->
             <ul class="nav-links" id="nav-links">
                 <li><a href="{{ url_for('index') }}">Hem</a></li>
-                <li><a href="{{ url_for('index') }}#tjanster">Våra tjänster</a></li>
+                                <li class="dropdown">
+                    <a href="{{ url_for('index') }}#tjanster" class="dropbtn">Våra tjänster <i class="fas fa-chevron-down" style="font-size: 0.7em; margin-left: 4px;"></i></a>
+                    <ul class="dropdown-content">
+                        <!-- Här lägger du till dina tjänster -->
+                        <li><a href="{{ url_for('snickeri') }}">Snickeri</a></li>
+                        <li><a href="{{ url_for('maleri') }}">Måleri</a></li>
+                        <li><a href="{{ url_for('golv') }}">Golv</a></li>
+                        <li><a href="#">Invändig renovering</a></li>
+                        <li><a href="#">Utvändig renovering</a></li>
+                        <li><a href="#">Fönster</a></li>
+                        <li><a href="#">Dörrar</a></li>
+                        <li><a href="#">Fasad</a></li>
+                    </ul>
+                </li>
                 <li><a href="{{ url_for('aktuellt') }}">Aktuellt</a></li>
                 <li><a href="#kontakt" class="btn-nav">Få offert</a></li>
             </ul>
         </div>
     </nav>
 
-    <!-- CONTENIDO DE CADA PÁGINA -->
+    <!-- CONTENT (Här läggs dina sidor in, t.ex. index.html) -->
     {% block content %}
     {% endblock %}
 
     <!-- FOOTER -->
     <footer class="site-footer">
-        <div class="container footer-grid">
+        <div class="footer-grid">
             <div class="footer-col brand-col">
                 <img src="{{ url_for('static', filename='images/logo.png') }}" alt="Arbygga Entreprenad" class="footer-logo">
                 <h3>ARBYGGA ENTREPRENAD AB</h3>
@@ -75,13 +95,13 @@
                 
                 <div class="opening-hours">
                     <p><i class="far fa-clock"></i> Måndag–fredag: 07:00–18:00</p>
-                    <p style="margin-left: 24px; color: var(--text-muted);">Lördag–söndag: Stängt</p>
+                    <p style="margin-left: 24px; color: #A0AEC0;">Lördag–söndag: Stängt</p>
                 </div>
                 
                 <div class="social-links">
-                    <a href="#"><i class="fab fa-instagram"></i></a>
-                    <a href="#"><i class="fab fa-facebook-f"></i></a>
-                    <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                    <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                    <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
                 </div>
             </div>
 
@@ -107,13 +127,11 @@
         </div>
         
         <div class="footer-bottom">
-            <div class="container">
-                <p>&copy; 2024 Arbygga Entreprenad · Anders Klockarens väg 3, 141 30 Huddinge</p>
-            </div>
+            <p>&copy; 2024 Arbygga Entreprenad · Anders Klockarens väg 3, 141 30 Huddinge</p>
         </div>
     </footer>
 
-    <!-- KOMPLETT JAVASCRIPT DIREKT I HTML (Ingen extern fil behövs) -->
+    <!-- JAVASCRIPT -->
     <script>
         document.addEventListener("DOMContentLoaded", function() {
             // 1. Hamburgermeny
@@ -146,7 +164,7 @@
                 });
             }
 
-            // 2. Sticky Navbar
+            // 2. Sticky Navbar effekt
             const navbar = document.querySelector('.navbar');
             window.addEventListener('scroll', () => {
                 if (window.scrollY > 50) {
@@ -156,7 +174,7 @@
                 }
             });
 
-            // 3. Scroll-animationer
+            // 3. Scroll-animationer (om du använder .animate-on-scroll i dina sektioner)
             const observerOptions = { root: null, rootMargin: '0px', threshold: 0.15 };
             const observer = new IntersectionObserver((entries, observer) => {
                 entries.forEach(entry => {
