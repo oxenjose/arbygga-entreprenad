@@ -277,6 +277,12 @@ h2 { font-size: clamp(1.8rem, 3vw, 2.5rem); margin-bottom: 1.5rem; }
     border-radius: 50px; /* ÄNDRAD HÄR */
     border: 2px solid var(--accent-color); transition: var(--transition);
 }
+/* LÄGG TILL DENNA NYA REGEL HÄR */
+.hero-buttons .btn-hero-primary,
+.hero-buttons .btn-hero-outline {
+    padding: 1rem 1.5rem; /* Minskar sidopaddingen från 2.5rem till 1.5rem */
+    white-space: nowrap;  /* Förhindrar att telefonnumret bryts mitt i */
+}
 .btn-hero-primary:hover { background-color: #fff; color: var(--text-dark); border-color: #fff; }
 
 
